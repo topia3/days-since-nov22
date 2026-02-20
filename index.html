@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAYS SINCE NOV 22 2025 [KL TIME]</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            padding: 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            border: 2px solid #fff;
+            padding: 4rem;
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        header {
+            margin-bottom: 3rem;
+            border-bottom: 1px solid #666;
+            padding-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            letter-spacing: 0.15em;
+            font-weight: normal;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #999;
+            margin-top: 1rem;
+        }
+
+        .counter-display {
+            margin: 3rem 0;
+        }
+
+        .counter-number {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #ff9500;
+            letter-spacing: 0.05em;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+        }
+
+        .label {
+            font-size: 1rem;
+            color: #ccc;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin: 1rem 0;
+        }
+
+        .blockchain-refs {
+            margin-top: 3rem;
+            border-top: 1px solid #666;
+            padding-top: 2rem;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .blockchain-refs div {
+            margin: 0.5rem 0;
+        }
+
+        .timestamp {
+            color: #999;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 2rem;
+            }
+
+            .counter-number {
+                font-size: 2.5rem;
+            }
+
+            h1 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⧗ CHRONOMETER ⧗</h1>
+            <p class="subtitle">WEB3 TEMPORAL LEDGER</p>
+        </header>
+
+        <div class="counter-display">
+            <div class="label">DAYS ELAPSED SINCE</div>
+            <div style="color: #666; margin: 0.5rem 0;">2025-11-22T00:00:00 [KL]</div>
+            <div class="counter-number" id="dayCounter">0</div>
+            <div class="label">ROTATIONS COMPLETED</div>
+        </div>
+
+        <div class="blockchain-refs">
+            <div>⟨ IMMUTABLE RECORD ⟩</div>
+            <div id="detailedInfo">
+                <div style="margin-top: 1rem;">HOURS: <span id="hoursCount">0</span></div>
+                <div>MINUTES: <span id="minutesCount">0</span></div>
+                <div>SECONDS: <span id="secondsCount">0</span></div>
+            </div>
+        </div>
+
+        <div class="timestamp">
+            <div>LAST UPDATED: <span id="lastUpdate">--:--:--</span></div>
+            <div style="margin-top: 0.5rem;">TIMEZONE: Asia/Kuala_Lumpur</div>
+        </div>
+    </div>
+
+    <script>
+        const EPOCH = new Date('2025-11-22T00:00:00');
+        // Set to Kuala Lumpur timezone
+        const KL_TZ = 'Asia/Kuala_Lumpur';
+
+        function updateCounter() {
+            // Get current time in KL timezone
+            const now = new Date(new Date().toLocaleString('en-US', { timeZone: KL_TZ }));
+
+            // Calculate difference
+            const diff = now - EPOCH;
+
+            // Calculate days, hours, minutes, seconds
+            const totalSeconds = Math.floor(diff / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            // Update display
+            document.getElementById('dayCounter').textContent = days.toString().padStart(3, '0');
+            document.getElementById('hoursCount').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutesCount').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('secondsCount').textContent = seconds.toString().padStart(2, '0');
+
+            // Update timestamp
+            const timeStr = now.toLocaleTimeString('en-US', { timeZone: KL_TZ, hour12: false });
+            document.getElementById('lastUpdate').textContent = timeStr;
+        }
+
+        // Update immediately and then every second
+        updateCounter();
+        setInterval(updateCounter, 1000);
+    </script>
+</body>
+</html>
